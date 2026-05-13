@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVTANDIL44 | SYSTEM HUB</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+            background: #000;
+            color: #4ade80;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            z-index: 1;
+        }
+
+        /* HEADER */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(74, 222, 128, 0.2);
+        }
+
+        .brand-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        .brand-name span {
+            color: #4ade80;
+        }
+
+        .status-tag {
+            font-size: 0.7rem;
+            background: rgba(74, 222, 128, 0.1);
+            padding: 5px 10px;
+            border: 1px solid #4ade80;
+        }
+
+        /* PROFILE */
+        .profile-section {
+            margin: 40px 0 60px;
+        }
+
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 3px solid #4ade80;
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.3);
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(1.8rem, 6vw, 3.5rem);
+            color: #fff;
+            margin: 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero-text h1 span {
+            color: #4ade80;
+        }
+
+        .hero-text p {
+            color: #888;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        /* GRID & CARDS */
+        .section-title {
+            text-align: left;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #4ade80;
+            color: #facc15;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .project-card {
+            background: rgba(10, 10, 10, 0.95);
+            border: 1px solid #222;
+            padding: 20px;
+            border-radius: 2px;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #4ade80;
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.1);
+        }
+
+        .project-card.premium {
+            border-color: #3b82f6;
+        }
+
+        .project-image-container {
+            width: 100%;
+            height: 160px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(74, 222, 128, 0.1);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #111;
+        }
+
+        .project-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .project-card:hover .project-image-container img {
+            transform: scale(1.05);
+        }
+
+        h3 {
+            margin: 10px 0;
+            font-size: 0.95rem;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .project-card p {
+            color: #ccc;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            min-height: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background: transparent;
+            color: #4ade80;
+            border: 1px solid #4ade80;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.7rem;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #4ade80;
+            color: #000;
+        }
+
+        .premium .btn {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .premium .btn:hover {
+            background: #3b82f6;
+            color: #fff;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 80px;
+            padding: 40px 20px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .social-links a {
+            color: #4ade80;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .contact-btn {
+            background: #4ade80;
+            color: #000;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <canvas id="matrix-canvas"></canvas>
+        <div class="main-header">
+            <div class="brand-name">AVTANDIL<span>44.</span></div>
+            <div class="status-tag">AVAILABLE FOR PROJECTS</div>
+        </div>
+
+        <div class="profile-section">
+            <img src="https://github.com/Avtandil-abu.png" alt="Avtandil" class="profile-img">
+            <div class="hero-text">
+                <h1>AVTANDIL <span>ABUASHVILI.</span></h1>
+                <p>Frontend Engineer & Digital Solutions Architect</p>
+            </div>
+        </div>
+
+        <div class="section-title">01. Financial & Enterprise</div>
+        <div class="projects-grid">
+            <div class="project-card premium">
+                <div class="project-image-container"><img src="./img/investor.png" alt="Investor"></div>
+                <h3>INVESTOR_CORE_PRO</h3>
+                <p>Global investment management system.</p>
+                <a href="https://investorcore-pro-global.vercel.app" target="_blank" class="btn">EXECUTE</a>
+            </div>
+            <div class="project-card premium">
+                <div class="project-image-container"><img src="./img/luxury-estate.png" alt="Estate"></div>
+                <h3>LUXURY_REAL_ESTATE</h3>
+                <p>High-end property management dashboard.</p>
+                <a href="https://luxury-realestate-dashboard.vercel.app" target="_blank" class="btn">EXECUTE</a>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container"><img src="./img/system-gela.png" alt="Gela"></div>
+                <h3>SYSTEM_GELA_AI</h3>
+                <p>AI-driven hospitality automation.</p>
+                <a href="https://system-gela.vercel.app" target="_blank" class="btn">EXECUTE</a>
+            </div>
+        </div>
+
+        <div class="section-title">02. Service Engines</div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image-container"><img src="./img/rigshi.png" alt="Rigshi"></div>
+                <h3>RIGSHI_LUXURY</h3>
+                <p>Smart booking engine for services.</p>
+                <a href="https://rigshi-luxury.vercel.app" target="_blank" class="btn">EXECUTE</a>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container"><img src="./img/dental.png" alt="Dental"></div>
+                <h3>LUXURY_DENTAL</h3>
+                <p>Premium clinic management system.</p>
+                <a href="https://luxury-dental.vercel.app" target="_blank" class="btn">EXECUTE</a>
+            </div>
+        </div>
+
+        <div class="section-title">03. Business & Projects</div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image-container"><img src="./img/danieli.png" alt="Danieli"></div>
+                <h3>DANIELI_WINERY</h3>
+                <p>Premium digital wine showcase.</p>
+                <a href="https://danieli-winery.vercel.app" target="_blank" class="btn">EXECUTE</a>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container"><img src="./img/handmade.png" alt="Handmade"></div>
+                <h3>HANDMADE_WONDERS</h3>
+                <p>E-commerce for unique handmade crafts.</p>
+                <a href="https://handmade-wonders.vercel.app" target="_blank" class="btn">EXECUTE</a>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container"><img src="./img/viva-academy.png" alt="Viva"></div>
+                <h3>VIVA_ACADEMY</h3>
+                <p>Educational academy interface.</p>
+                <a href="https://viva-academy.vercel.app" target="_blank" class="btn">EXECUTE</a>
+            </div>
+        </div>
+
+        <div class="section-title">04. Interactive Labs</div>
+        <div class="projects-grid">
+            <div class="project-card" style="border-color: #a855f7;">
+                <div class="project-image-container"><img src="./img/hogwarts.png" alt="Hogwarts"></div>
+                <h3>HOGWARTS_ID</h3>
+                <p>Viral quiz with 6k+ views.</p>
+                <a href="https://harry-potter-quiz-phi.vercel.app" target="_blank" class="btn">EXECUTE</a>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container"><img src="./img/funny-quiz.png" alt="Quiz"></div>
+                <h3>FUNNY_QUIZ</h3>
+                <p>Interactive humor-based quiz.</p>
+                <a href="https://abu-my-quiz-game.netlify.app/" target="_blank" class="btn">EXECUTE</a>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container"><img src="./img/batman.png" alt="Batman"></div>
+                <h3>BATMAN_JUMP</h3>
+                <p>Retro-style collision jumper.</p>
+                <a href="https://avtandil44.itch.io/batman-jump" target="_blank" class="btn">EXECUTE</a>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container"><img src="./img/memory.png" alt="Memory"></div>
+                <h3>MEMORY_MASTER</h3>
+                <p>Pattern matching logic game.</p>
+                <a href="https://abu-memory-game.netlify.app/" target="_blank" class="btn">EXECUTE</a>
+            </div>
+            <div class="project-card">
+                <div class="project-image-container"><img src="./img/snake.png" alt="Snake"></div>
+                <h3>SNAKE_CORE</h3>
+                <p>Classic HTML5 Canvas engine.</p>
+                <a href="https://abu-snake-game.netlify.app/" target="_blank" class="btn">EXECUTE</a>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/avtandil-abuashvili-a624b23b9/" target="_blank">LINKEDIN</a>
+                    <a href="https://github.com/Avtandil-abu" target="_blank">GITHUB</a>
+                    <a href="https://avtandil44.itch.io/" target="_blank">ITCH.IO</a>
+                </div>
+                <a href="mailto:abuashvili.avtandil@gmail.com" class="contact-btn">CONTACT_ME_DIRECTLY</a>
+                <p style="color: #444; font-size: 0.8rem;">> DESIGNED_BY_ABU // 2026</p>
+            </div>
+        </footer>
+    </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+        function draw() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#4ade80"; ctx.font = fontSize + "px arial";
+            drops.forEach((y, i) => {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, y * fontSize);
+                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+        setInterval(draw, 33);
+    </script>
+</body>
+
+</html>
