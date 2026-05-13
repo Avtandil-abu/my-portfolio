@@ -22,8 +22,9 @@
             position: fixed;
             top: 0;
             left: 0;
-            z-index: -1;
+            z-index: -1 !important;
             opacity: 0.15;
+            pointer-events: none;
         }
 
         .container {
@@ -46,7 +47,7 @@
         .brand-name {
             font-size: 1.4rem;
             font-weight: bold;
-            color: #fff;
+            color: #facc15;
             letter-spacing: 2px;
         }
 
@@ -74,11 +75,15 @@
             box-shadow: 0 0 20px rgba(74, 222, 128, 0.3);
             margin-bottom: 20px;
             object-fit: cover;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+            /* აიძულებს ვიდეოკარტას მუშაობას */
+            will-change: transform;
         }
 
         .hero-text h1 {
             font-size: clamp(1.8rem, 6vw, 3.5rem);
-            color: #fff;
+            color: #facc15;
             margin: 5px 0;
             text-transform: uppercase;
             letter-spacing: 3px;
@@ -99,7 +104,7 @@
             text-align: left;
             margin: 40px 0 20px;
             padding-bottom: 10px;
-            border-bottom: 1px dashed #4ade80;
+            border-bottom: 1px dashed #facc15;
             color: #facc15;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -115,7 +120,7 @@
 
         .project-card {
             background: rgba(10, 10, 10, 0.95);
-            border: 1px solid #222;
+            border: 1px solid #d8b93e;
             padding: 20px;
             border-radius: 2px;
             transition: 0.3s;
@@ -131,14 +136,14 @@
         }
 
         .project-card.premium {
-            border-color: #3b82f6;
+            border-color: #facc15;
         }
 
         .project-image-container {
             width: 100%;
             height: 160px;
             margin-bottom: 15px;
-            border: 1px solid rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(173, 149, 40, 0.166);
             overflow: hidden;
             display: flex;
             justify-content: center;
@@ -160,12 +165,12 @@
         h3 {
             margin: 10px 0;
             font-size: 0.95rem;
-            color: #fff;
+            color: #facc15;
             letter-spacing: 1px;
         }
 
         .project-card p {
-            color: #ccc;
+            color: #facc15;
             font-size: 0.8rem;
             line-height: 1.4;
             margin-bottom: 20px;
@@ -176,8 +181,8 @@
             display: inline-block;
             padding: 10px 15px;
             background: transparent;
-            color: #4ade80;
-            border: 1px solid #4ade80;
+            color: #accb14;
+            border: 1px solid #317c4b;
             text-decoration: none;
             font-weight: bold;
             font-size: 0.7rem;
@@ -191,13 +196,14 @@
         }
 
         .premium .btn {
-            border-color: #3b82f6;
-            color: #3b82f6;
+            border-color: #74f0f0;
+            color: #facc15;
         }
 
         .premium .btn:hover {
-            background: #3b82f6;
-            color: #fff;
+            background: #facc15 !important;
+            border-color: #facc15 !important;
+            color: #000 !important;
         }
 
         /* FOOTER */
@@ -220,19 +226,43 @@
         }
 
         .social-links a {
+            display: inline-block;
+            transition: transform 0.3s ease, color 0.3s ease;
             color: #4ade80;
             text-decoration: none;
             font-weight: bold;
-            font-size: 0.85rem;
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            /* 5 პიქსელით ზემოთ აწევა */
+            color: #facc15;
+            /* ოქროსფერი, შენს ახალ თემას რომ მოუხდეს */
+            text-shadow: 0 5px 15px rgba(250, 204, 21, 0.3);
         }
 
         .contact-btn {
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: 1px solid #4ade80;
             background: #4ade80;
             color: #000;
             padding: 12px 25px;
             text-decoration: none;
             font-weight: bold;
-            border-radius: 2px;
+            border-radius: 8px;
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.05);
+            /* ოდნავ გაზრდა */
+            background: #facc15;
+            /* ოქროსფერი ფონი */
+            border-color: #facc15;
+            color: #000;
+            /* შავი ტექსტი კონტრასტისთვის */
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.4);
         }
     </style>
 </head>
@@ -364,24 +394,42 @@
     <script>
         const canvas = document.getElementById('matrix-canvas');
         const ctx = canvas.getContext('2d');
-        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
         window.addEventListener('resize', resize);
         resize();
+
         const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*";
-        const fontSize = 16;
+        const fontSize = 25;
         const columns = canvas.width / fontSize;
         const drops = Array(Math.floor(columns)).fill(1);
+
         function draw() {
-            ctx.fillStyle = "rgba(0, 0, 0, 0.05)"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = "#4ade80"; ctx.font = fontSize + "px arial";
-            drops.forEach((y, i) => {
+            // ფონის გადახატვა (კუდების ეფექტისთვის)
+            ctx.fillStyle = "rgba(0, 0, 0, 0.15)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // ტექსტის სტილი
+            ctx.fillStyle = "#00ff41";
+            ctx.font = fontSize + "px monospace";
+
+            for (let i = 0; i < drops.length; i++) {
                 const text = letters[Math.floor(Math.random() * letters.length)];
-                ctx.fillText(text, i * fontSize, y * fontSize);
-                if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.95) {
+                    drops[i] = 0;
+                }
                 drops[i]++;
-            });
+            }
         }
-        setInterval(draw, 33);
+
+        // აი აქ არის მთავარი! არანაირი requestAnimationFrame.
+        // თუ გინდა უფრო შენელდეს, 120-ის ნაცვლად ჩაწერე 150 ან 200.
+        setInterval(draw, 120); 
     </script>
 </body>
 
